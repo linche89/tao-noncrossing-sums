@@ -1,0 +1,46 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: lean
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: lean
+          auto-config: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+
+      - name: Fetch the mathlib cache for the imported modules
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: '1'
+        run: |
+          awk '$1 == "import" && $2 ~ /^Mathlib\./ { print $2 }' *.lean Tao68/*.lean |
+            sort -u | xargs -r lake exe cache get
+
+      - name: Build the proof
+        run: lake build
+
+      - name: Audit the axioms of the public theorems
+        run: lake env lean Audit.lean
+
+      - name: Replay the proof with the Lean kernel
+        env:
+          LEAN_NUM_THREADS: '1'
+        run: lake env leanchecker -v Tao68
