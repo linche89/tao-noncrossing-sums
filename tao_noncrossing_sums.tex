@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,top=.91in,bottom=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\paperauthor}{Che Lin}
+\hypersetup{pdftitle={An elementary elimination proof for Tao's noncrossing-sums inequality},pdfauthor={\paperauthor}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape Noncrossing sums}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\negInf}{-\infty}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\epsj}{\varepsilon}
+\setlength{\parskip}{.28em}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\title{\bfseries An elementary elimination proof for\\Tao's noncrossing-sums inequality}
+\author{\paperauthor}
+\date{Research note \quad $\cdot$ \quad 28 November 2026}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries An elementary elimination proof for\\[3pt]Tao's noncrossing-sums inequality\par}
+\vspace{5pt}{\large\paperauthor\par}
+\vspace{2pt}{\small Research note \(\cdot\) 28 November 2026}
+\end{center}
+\begin{abstract}
+Tao's Conjecture 6.8 concerns the sign of an alternating sum of heights in three noncrossing matchings. We give a constructive proof for all three odd row lengths. Within a fixed parity class we can remove finite edges in order of increasing length, preserving the hypotheses. A direction-count identity for each row guarantees a nonempty batch of removals with nonnegative total signed length. Induction ends at one negative triple sum. The same construction gives a quantitative bound in terms of the smallest gap and an integer determined by the row orders.
+\end{abstract}
+
+\section{Statement}
+
+For \(i=1,2,3\), let \(y_{i,1},\ldots,y_{i,k_i}\) be distinct reals, with \(k_i\) odd and positive. Set \(y_{i,0}=y_{i,k_i+1}=\negInf\) and identify these two ends as one sentinel. Edge \(p\) goes from \(y_{i,p}\) to \(y_{i,p+1}\), \(0\le p\le k_i\). Its color is the parity of \(p\). Each color matches every vertex, including the sentinel, exactly once. Assume the following.
+\begin{itemize}
+\item[(A)] In each row, two distinct edges of the same color have noninterlacing endpoints in height order, with the sentinel lowest.
+\item[(B)] Every finite three-row vertex sum is nonzero. For each choice of one edge of the same color in each row, the mixed third difference of
+\[
+H(u,v,w)=\ind_{\{u+v+w>0\}}
+\]
+on their eight vertices is zero. Set \(H=0\) on a corner containing a sentinel. A difference on an oriented edge is the value at its head minus the value at its tail.
+\end{itemize}
+
+\begin{theorem}\label{thm:main}
+Under {\rm(A)} and {\rm(B)},
+\[
+Q=\sum_{i=1}^3\sum_{j=1}^{k_i}(-1)^{j-1}y_{i,j}<0 .
+\]
+\end{theorem}
+
+We verify the translation from Tao's Definition~6.3 and Conjecture~6.8 \cite[arXiv v2, pp.~30, 33]{Tao}. The definition admits one sign of infinity among its inputs, requires every corner sum to be nonzero, and asks for cancellation of the alternating sum of their signs. On nonzero extended reals,
+\(\sg z=2\ind_{\{z>0\}}-1\). The constant disappears under a mixed difference.
+
+For 6.8(i), the second edge is negated, so a corner sum has the form \(s-t\). Distinct edges in one matching have four distinct endpoints, at most one of them the sentinel. After negation there is at most one sign of infinity and each difference is nonzero. Write \(u<v\) for the endpoints of the first edge. The change in \(\ind_{\{s>t\}}\) from \(s=u\) to \(s=v\) is \(\ind_{\{u<t<v\}}\) at either endpoint \(t\) of the second edge. The mixed difference therefore vanishes exactly when the edges do not interlace, giving (A).
+
+In 6.8(ii) the box uses three edges of the same color. Its only possible infinity is \(\negInf\), where \(H=0\). Each finite vertex triple belongs to exactly one box of each color, since each vertex has a unique partner of that color. Thus corner nonvanishing for all boxes is equivalent to nonvanishing for all finite triples. Cancellation of the signed corner sum is exactly the zero mixed difference in (B).
+
+\section{What can be removed}
+
+\begin{lemma}[A shortest direction]\label{lem:short}
+In a box satisfying {\rm(B)}, the two ends of a finite shortest edge give the same value of \(H\) at each of the four choices of the other endpoints. Assign infinite length to a sentinel edge.
+\end{lemma}
+\begin{proof}
+Write the chosen edge in increasing height order as \([u,u+h]\). Orient the other two by increasing height as well, and let \(d_{ab}\), \(a,b\in\{0,1\}\), be the change in \(H\) along this edge at the corresponding other corner. Each \(d_{ab}\) is 0 or 1, and
+\[
+d_{00}+d_{11}=d_{10}+d_{01}.
+\]
+A nonzero entry means that the sum of the other two endpoints belongs to the open interval \((-u-h,-u)\). Two entries on opposite sides of the equality differ in precisely one other coordinate. If both corners are finite their endpoint sums differ by at least \(h\). An entry involving a sentinel is zero. Thus the two sides cannot both be positive. Since they are equal and nonnegative, both are zero. Each of the four \(d_{ab}\) is nonnegative and must therefore be zero. This includes tied shortest edges and extends the finite, strictly ordered case of Tao's Example~6.7 \cite[arXiv v2, pp.~31--32]{Tao}.
+\end{proof}
+
+\begin{lemma}[One deletion]\label{lem:delete}
+Fix a color. Choose a shortest finite edge of that color among all three rows. Delete its two endpoints from their row, joining their predecessor directly to their successor. The shortened instance satisfies {\rm(A)} and {\rm(B)}. All remaining edges of the chosen color have their original orientation and length.
+\end{lemma}
+\begin{proof}
+Write the four consecutive vertices as \(x,u,v,z\), with chosen edge \(u\to v\). Either \(x\) or \(z\) can be the sentinel. Since a finite edge can be deleted only from a row of length at least three, \(x\ne z\). No vertex lies strictly between \(u,v\) in height order. Otherwise its same-color partner would also have to lie strictly between them, by (A), giving a shorter finite edge. In the chosen matching we simply remove the pair. In the opposite matching replace \(x u\) and \(v z\) by \(xz\). For any surviving chord of this matching, its endpoints cut the cyclic height order into two parts. The adjacent ranks \(u,v\) are in the same part. The old noncrossing condition puts \(x\) in the part containing \(u\) and \(z\) in the part containing \(v\). Hence the new chord does not cross that surviving chord. This proves (A) and also proves the one-row matching assertion without (B).
+
+Fix arbitrary finite vertices of the other rows. Each belongs to one edge of the chosen color. Applying Lemma~\ref{lem:short} to those edges and \(uv\) shows that the entire two-row slices of \(H\) at \(u\) and \(v\) agree. The same holds at corners with other sentinel coordinates since both values are zero. Therefore, as functions on the other two rows,
+\[
+H(z,\cdot)-H(x,\cdot)
+=\bigl(H(u,\cdot)-H(x,\cdot)\bigr)
+ +\bigl(H(z,\cdot)-H(v,\cdot)\bigr),
+\]
+where we have placed the shortening row first for notation. For opposite-color edges in the other rows, each term on the right has zero mixed second difference by (B) on its old box. This proves (B) on every new box. All other boxes are inherited and all remaining finite sums were already nonzero. Subsequent indices have moved by two, preserving their color.
+\end{proof}
+
+\section{A direction identity and the choice of a batch}
+
+Give a finite edge \(p\) of a row \(y\) the sign
+\[
+\sigma_p=(-1)^{p-1}\sg(y_{p+1}-y_p).
+\]
+Removing it changes the objective by \(Q_{\rm new}-Q_{\rm old}=\sigma_p |y_{p+1}-y_p|\). Thus choosing a shortest edge alone does not settle the sign of the change.
+
+\begin{lemma}[Direction balance]\label{lem:balance}
+For each row satisfying {\rm(A)}, the sum of \(\sigma_p\) over all its finite edges is zero.
+\end{lemma}
+\begin{proof}
+Replace the sentinel by any real number smaller than the entire row for purposes of comparisons. Include its two incident edges in the signed count. Each contributes \(-1\). We prove that the count including them is invariant under the deletion of Lemma~\ref{lem:delete}, using only (A).
+
+In the notation \(x,u,v,z\) of that lemma, \(u,v\) have adjacent height ranks. We claim
+\[
+\sg(u-x)-\sg(v-u)+\sg(z-v)=\sg(z-x).
+\tag{1}\label{eq:local}
+\]
+The edges \(x\to u\) and \(v\to z\) share the color opposite to \(u\to v\). Hypothesis (A) applied to these two edges is essential here. For example, the order \(x<v<u<z\) would violate (1), and it interlaces precisely these two edges. By the equivalence proved in Section~1, their noninterlacing gives the comparison-sign identity
+\[
+\sg(x-v)+\sg(u-z)=\sg(x-z)+\sg(u-v).
+\]
+Adjacent ranks \(u,v\) give identical comparisons with each outside vertex \(x,z\). Replacing \(v\) by \(u\) in the first comparison on the left and \(u\) by \(v\) in the second gives (1) after negation and rearrangement. Multiplying (1) by the parity sign of the edge \(x\to u\) proves invariance. Any row of length at least three has a shortest finite edge in either color. Repetition reduces the row to a singleton, whose total count is \(-2\). Subtracting the sentinel contributions proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Induct on the number of pairs available for deletion, \(\sum_i(k_i-1)/2\). If it is zero, take the three initial edges. The only potentially positive corner is the single finite triple. Its mixed difference must vanish, so its indicator is zero. Nonvanishing of the sum gives \(Q<0\).
+
+Otherwise, both colors have the same positive number of finite edges. By Lemma~\ref{lem:balance} the two color totals of the signs \(\sigma\), summed across rows, are negatives of each other. Choose a color whose total is nonnegative, and list its finite edges in nondecreasing length
+\[
+0<h_1\le\cdots\le h_n,\qquad S_0=0,\qquad
+S_j=\sum_{\ell=1}^j\sigma_\ell .
+\]
+Tie order is arbitrary. Since \(S_n\ge0\), some \(j\ge1\) attains \(\max_{0\le i\le n} S_i\). The weighted prefix through this edge is nonnegative. Indeed, summation by parts gives
+\[
+\sum_{\ell=1}^j \sigma_\ell h_\ell
+=h_1 S_j+\sum_{\ell=1}^{j-1}(h_{\ell+1}-h_\ell)(S_j-S_\ell)\ \ge 0 .
+\tag{2}\label{eq:prefix}
+\]
+Delete this prefix in the indicated order. Each step meets the hypotheses of Lemma~\ref{lem:delete}: the other edges of this color keep their lengths, and each deletion bridges two edges of the opposite color. The final instance has fewer pairs, still satisfies (A) and (B), and has objective
+\[
+Q'=Q+\sum_{\ell=1}^j \sigma_\ell h_\ell\ge Q.
+\]
+The induction hypothesis gives \(Q'\!<0\), completing the proof.
+\end{proof}
+
+\section{A quantitative consequence}
+
+For a non-singleton instance let \(\delta>0\) be the minimum of the adjacent \emph{height-rank} gaps in non-singleton rows. Define the integer
+\[
+I=\sum_{i=1}^3\ \sum_{\substack{1\le p<k_i\\p\ {\rm odd}}}
+                \sg(y_{i,p+1}-y_{i,p}).
+\]
+\begin{corollary}
+Every such instance satisfies \(Q<-\delta |I|\). In particular, if two rows are increasing of lengths \(2r+1,2s+1\) and the third is decreasing of length \(2t+1\), then \(Q<-\delta |r+s-t|\).
+\end{corollary}
+\begin{proof}
+The color selected in the proof has total \(|I|\), including the case when both totals vanish. Its maximum prefix satisfies \(S_j\ge |I|\), and \(h_1\ge\delta\). Equation (2) therefore yields \(Q'\ge Q+\delta |I|\). Apply the theorem to \(Q'\). For increasing rows the odd edges each contribute \(+1\), and for a decreasing row each contributes \(-1\).
+\end{proof}
+
+The coefficient of this universal bound is sharp. Take all rows increasing on equally spaced grids of step \(\delta\), with \(N=\sum_i(k_i-1)/2>0\). Translate one entire row so that the sum of the three maxima is \(-e\), \(e>0\). Then every finite triple is negative, (A) and (B) hold, \(I=N\), and \(Q=-N\delta-e\). Let \(e\) tend to zero.
+
+The procedure yields an explicit certificate on each input. Its last surviving triple has negative sum, and the difference between that sum and the original \(Q\) is a sum of the nonnegative expressions in (2). The sign of no new real three-row sum has to be guessed. The companion program \texttt{square\_peg\_peeling.py} constructs certificates and checks the defining box conditions on test instances.
+
+The companion Lean~4 formalization takes three lists of real heights with Tao's indexed signed-corner hypotheses. Its kernel-checked theorems \texttt{Tao68.conjecture\_6\_8} and \texttt{Tao68.corollary\_5} give \(Q<0\) and \(Q<-\delta|I|\), respectively, the latter for any nonnegative lower bound \(\delta\) on the within-row height gaps.
+
+\paragraph{Geometric consequences.}
+The direction of Tao's reductions is \(5.6\Rightarrow 6.1\Leftrightarrow6.2\Leftrightarrow6.8\). In particular, Theorem~\ref{thm:main} gives the horizontal-first-curve case of the area conjecture, namely 6.1, and its symmetric form, 6.2 \cite[arXiv v2, pp.~28--29, Theorem~6.10 on p.~33]{Tao}. The four-curve results of Valerio and Naseri Sadr give a separate route to 6.8 via 5.6 \cite{Valerio,Sadr}. The general Jordan-curve square peg problem remains open.
+
+\begin{thebibliography}{9}
+\bibitem{Tao} T. Tao. \emph{An integration approach to the Toeplitz square peg problem}. Forum of Mathematics, Sigma 5 (2017), e30. Definition 6.3, Example 6.7, Conjecture 6.8, Theorem 6.10 and \S7. \href{https://arxiv.org/abs/1611.07441v2}{arXiv:1611.07441v2}.
+\bibitem{Valerio} L. Valerio. \emph{A proof of the area vanishing square peg conjecture}. Theorem 1.2. \href{https://arxiv.org/abs/2610.21076v2}{arXiv:2610.21076v2}.
+\bibitem{Sadr} A. Naseri Sadr. \emph{The four periodic inscription problem}. Corollary 1.3 and Theorem 1.4. \href{https://arxiv.org/abs/2610.24376}{arXiv:2610.24376}.
+\end{thebibliography}
+\end{document}
